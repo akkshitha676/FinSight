@@ -23,6 +23,53 @@ CFG = bq.Settings("sample-project", "finance", "US", 268435456, "sample-bucket")
 BATCH = "a"*64
 
 
+@unittest.skipUnless(os.name == "nt", "Windows ACL inheritance")
+class WindowsPublicationTests(unittest.TestCase):
+    def powershell(self, path, script):
+        result = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+             "$ErrorActionPreference = 'Stop'\n"
+             "$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User\n" + script],
+            env=dict(os.environ, FIN_TEST_PATH=str(path)), capture_output=True,
+            text=True, errors="replace", timeout=30, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+        return result.stdout.strip()
+
+    def test_windows_publication_inherits_access(self):
+        # A temporary directory can have a protected DACL with no ACEs marked
+        # inherited on children. Establish a known policy on a new, empty child
+        # before creating any outputs. Never modify TEMP or a published file.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / "destination"
+            root.mkdir()
+            self.powershell(root, """
+                $acl = [Security.AccessControl.DirectorySecurity]::new()
+                $acl.SetAccessRuleProtection($true, $false)
+                $rule = [Security.AccessControl.FileSystemAccessRule]::new(
+                    $sid, 'FullControl', 'ContainerInherit, ObjectInherit', 'None', 'Allow')
+                $acl.AddAccessRule($rule)
+                Set-Acl -LiteralPath $env:FIN_TEST_PATH -AclObject $acl
+            """)
+            generate_snapshot(root / "raw" / str(DAY), str(DAY), 1000)
+            folder = prepare(root, str(DAY), chunk_size=600)
+            files = publish(folder, root / "lake")
+            with publication_workspace(root) as work:
+                for path in (work, folder, folder / "manifest.json", files["fact_transactions"][0]):
+                    with self.subTest(path=path.relative_to(root)):
+                        state = self.powershell(path, """
+                            $acl = Get-Acl -LiteralPath $env:FIN_TEST_PATH
+                            $rules = $acl.GetAccessRules($false, $true, [Security.Principal.SecurityIdentifier])
+                            $expected = @($rules | Where-Object {
+                                $_.IdentityReference -eq $sid -and $_.AccessControlType -eq 'Allow' -and
+                                $_.FileSystemRights -eq 'FullControl'
+                            })
+                            "protected=$($acl.AreAccessRulesProtected) inheritedUserRules=$($expected.Count)"
+                        """)
+                        self.assertEqual(state, "protected=False inheritedUserRules=1")
+            self.assertFalse(work.exists())
+
+
 class LocalTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -30,21 +77,6 @@ class LocalTests(unittest.TestCase):
         self.base = Path(tmp.name)
         generate_snapshot(self.base / "raw" / str(DAY), str(DAY), 1000)
         self.folder = prepare(self.base, str(DAY), chunk_size=600)
-
-    @unittest.skipUnless(os.name == "nt", "Windows ACL inheritance")
-    def test_windows_publication_inherits_access(self):
-        files = publish(self.folder, self.base / "lake")
-        with publication_workspace(self.base) as work:
-            for path in (work, self.folder, self.folder / "manifest.json",
-                         files["fact_transactions"][0]):
-                with self.subTest(path=path):
-                    subprocess.run([
-                        "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-                        "$acl = Get-Acl -LiteralPath $env:FIN_TEST_PATH -ErrorAction Stop; "
-                        "if ($acl.AreAccessRulesProtected -or "
-                        "!($acl.Access | Where-Object IsInherited)) { exit 1 }",
-                    ], env=dict(os.environ, FIN_TEST_PATH=str(path)), check=True)
-        self.assertFalse(work.exists())
 
     def test_parquet_layers_and_replay(self):
         cache = self.base / "lake"
@@ -69,9 +101,9 @@ class LocalTests(unittest.TestCase):
             store.put("manifest", self.base / "raw" / str(DAY) / "customers.csv")
 
     def test_missing_curated_part(self):
-        with patch("finsight.lake.curated", return_value=[]):
-            with self.assertRaisesRegex(ValueError, "Incomplete"):
-                publish(self.folder, self.base / "lake")
+        with (patch("finsight.lake.curated", return_value=[]),
+              self.assertRaisesRegex(ValueError, "Incomplete")):
+            publish(self.folder, self.base / "lake")
 
     def test_gcs_create_and_conflict(self):
         bucket = Mock()
@@ -182,7 +214,7 @@ class CloudTests(unittest.TestCase):
         state.side_effect = lambda *args: [(k, v, 1) for k, v in present.items()]
         args = (Mock(), CFG, DAY, BATCH, files, "sandbox")
         self.assertEqual(bq.ingest(*args), "COMMITTED")
-        self.assertEqual(list(present)[0], "batch_claims")
+        self.assertEqual(next(iter(present)), "batch_claims")
         self.assertEqual(list(present)[-1], "batches")
         load.reset_mock()
         self.assertEqual(bq.ingest(*args), "SKIPPED")

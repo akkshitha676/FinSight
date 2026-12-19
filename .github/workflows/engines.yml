@@ -14,14 +14,14 @@ jobs:
       SPARK_LOCAL_IP: 127.0.0.1
       AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - if: matrix.engine == 'spark'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
