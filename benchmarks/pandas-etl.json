@@ -1,0 +1,95 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python": "3.13.15",
+  "pandas": "3.0.1",
+  "pyarrow": "23.0.1",
+  "chunk_rows": 50000,
+  "scope": "One local run each, CSV generation then ETL through Parquet including hashes. No PostgreSQL or SQL timings. OS cache uncontrolled.",
+  "runs": [
+    {
+      "transactions": 10000,
+      "input_bytes": 774741,
+      "generation_seconds": 0.085,
+      "etl_seconds": 0.409,
+      "counts": {
+        "customers": {
+          "accepted": 1000,
+          "rejected": 0
+        },
+        "merchants": {
+          "accepted": 100,
+          "rejected": 0
+        },
+        "accounts": {
+          "accepted": 1000,
+          "rejected": 0
+        },
+        "transactions": {
+          "accepted": 10000,
+          "rejected": 20
+        },
+        "settlements": {
+          "accepted": 10000,
+          "rejected": 10
+        }
+      }
+    },
+    {
+      "transactions": 100000,
+      "input_bytes": 7837068,
+      "generation_seconds": 0.583,
+      "etl_seconds": 1.742,
+      "counts": {
+        "customers": {
+          "accepted": 1000,
+          "rejected": 0
+        },
+        "merchants": {
+          "accepted": 100,
+          "rejected": 0
+        },
+        "accounts": {
+          "accepted": 1000,
+          "rejected": 0
+        },
+        "transactions": {
+          "accepted": 100000,
+          "rejected": 200
+        },
+        "settlements": {
+          "accepted": 100000,
+          "rejected": 100
+        }
+      }
+    },
+    {
+      "transactions": 1000000,
+      "input_bytes": 81163857,
+      "generation_seconds": 4.917,
+      "etl_seconds": 16.666,
+      "counts": {
+        "customers": {
+          "accepted": 1000,
+          "rejected": 0
+        },
+        "merchants": {
+          "accepted": 100,
+          "rejected": 0
+        },
+        "accounts": {
+          "accepted": 1000,
+          "rejected": 0
+        },
+        "transactions": {
+          "accepted": 1000000,
+          "rejected": 2000
+        },
+        "settlements": {
+          "accepted": 1000000,
+          "rejected": 1000
+        }
+      }
+    }
+  ]
+}

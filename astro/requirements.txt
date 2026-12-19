@@ -1,0 +1,5 @@
+# Astro Runtime supplies Airflow. Pandas is the default execution engine.
+pandas==3.0.1
+pyarrow==23.0.1
+PyYAML==6.0.4
+scikit-learn==1.8.0

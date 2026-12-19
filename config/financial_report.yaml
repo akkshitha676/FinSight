@@ -1,0 +1,13 @@
+report_version: "1.0"
+transaction_summary:
+  high_value_paise: 500000
+settlement_reconciliation:
+  absolute_variance_alert_paise: 100000
+data_quality:
+  max_rejection_rate: 0.01
+exception_reporting:
+  alert_count: 25
+audit_controls:
+  minimum_accepted_transactions: 1
+  require_source_hash: true
+  require_human_review: true

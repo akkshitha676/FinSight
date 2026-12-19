@@ -1,0 +1,560 @@
+{
+  "experiments": [
+    {
+      "features": [
+        "log_amount",
+        "account_prior_count",
+        "prior_mean_paise",
+        "prior_std_paise",
+        "prior_24h_paise",
+        "account_5m",
+        "merchant_5m",
+        "amount_z",
+        "pair_frequency"
+      ],
+      "model_parameters": {
+        "bootstrap": false,
+        "contamination": "auto",
+        "max_features": 1.0,
+        "max_samples": 512,
+        "n_estimators": 120,
+        "n_jobs": 1,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "feature_seconds": 3.4931991000194103,
+      "splits": {
+        "train": {
+          "first": "2026-12-07",
+          "last": "2026-12-14",
+          "rows": 80000,
+          "anomalies": 1680
+        },
+        "validation": {
+          "first": "2026-12-15",
+          "last": "2026-12-16",
+          "rows": 20000,
+          "anomalies": 420
+        },
+        "test": {
+          "first": "2026-12-17",
+          "last": "2026-12-18",
+          "rows": 20000,
+          "anomalies": 420
+        }
+      },
+      "methods": {
+        "rules": {
+          "training_seconds": 0,
+          "inference_seconds": 0.004878300009295344,
+          "threshold": 1.0,
+          "precision": 0.5831485587583148,
+          "recall": 0.6261904761904762,
+          "f1": 0.6039035591274398,
+          "pr_auc": 0.5835844255550903,
+          "average_precision": 0.5823439532316305,
+          "confusion_matrix": [
+            [
+              19392,
+              188
+            ],
+            [
+              157,
+              263
+            ]
+          ],
+          "by_scenario": {
+            "account_pattern": {
+              "rows": 60,
+              "flagged": 17
+            },
+            "amount": {
+              "rows": 40,
+              "flagged": 38
+            },
+            "merchant": {
+              "rows": 200,
+              "flagged": 126
+            },
+            "normal": {
+              "rows": 19580,
+              "flagged": 188
+            },
+            "velocity": {
+              "rows": 120,
+              "flagged": 82
+            }
+          }
+        },
+        "isolation_forest": {
+          "training_seconds": 1.365704800002277,
+          "inference_seconds": 0.27332219999516383,
+          "threshold": 0.5647045615976011,
+          "precision": 0.6017699115044248,
+          "recall": 0.4857142857142857,
+          "f1": 0.5375494071146245,
+          "pr_auc": 0.5395703296650454,
+          "average_precision": 0.5399446087447661,
+          "confusion_matrix": [
+            [
+              19445,
+              135
+            ],
+            [
+              216,
+              204
+            ]
+          ],
+          "by_scenario": {
+            "account_pattern": {
+              "rows": 60,
+              "flagged": 3
+            },
+            "amount": {
+              "rows": 40,
+              "flagged": 29
+            },
+            "merchant": {
+              "rows": 200,
+              "flagged": 97
+            },
+            "normal": {
+              "rows": 19580,
+              "flagged": 135
+            },
+            "velocity": {
+              "rows": 120,
+              "flagged": 75
+            }
+          }
+        }
+      },
+      "seed": 42,
+      "generator": "behavior-v1",
+      "rows_per_day": 10000,
+      "sources": [
+        {
+          "day": "2026-12-07",
+          "batch_id": "2f7ba8e65a61264ff7c8ad9a6f0e4c65919d048914f23e245cae649fcdbaaec1",
+          "labels_sha256": "74b4d83ddf9df05fbc8e3f3534587dd202a0963063faf4804eb7a4bfb4426554"
+        },
+        {
+          "day": "2026-12-08",
+          "batch_id": "4dfb66219298eadd111441fab84bc5db459366a83648a125669b7271d7898d54",
+          "labels_sha256": "2977346a4852e51d9de89dc14ff2571e4412deafecd08f86218556245f27fbf9"
+        },
+        {
+          "day": "2026-12-09",
+          "batch_id": "43dd5bfa8ef83899876e8bbc7f765eca571a8d4e384c95059b9c44079852f837",
+          "labels_sha256": "ea3b14ad49b406c9b3a253e6e216a8c428fd2c85377f45932b2274fc6bfb6bbc"
+        },
+        {
+          "day": "2026-12-10",
+          "batch_id": "9ce96627caeeb62cb99fa110ac7a654e54416b6d9cee037407e758fac55d6277",
+          "labels_sha256": "7daa64b3fa1b5f7614cda4025f1bd93f369c8b75dd6b74a0815b71cb1d6dcf52"
+        },
+        {
+          "day": "2026-12-11",
+          "batch_id": "08f0fe4905b69a5e1a1c75b459e6651a7ee69f11f3f2a54a22dfb0d5788df571",
+          "labels_sha256": "cf8acd1a8e49bec75d1cd0014a22251d81e6734033f8e9715aed6be71f8356ab"
+        },
+        {
+          "day": "2026-12-12",
+          "batch_id": "93c0e673c5e446d81c0eaabc900ee13d7cd4406398f1f7532baa9de967635752",
+          "labels_sha256": "3e07348db2dcb82f977855d7ccc520b964784164de45fbed99128dc495d8c33a"
+        },
+        {
+          "day": "2026-12-13",
+          "batch_id": "8e3313967ddda22ce9de747c5ad905591d71d4b5802047b6050c32237b790188",
+          "labels_sha256": "60c3acbb9e29882af8d1dd5cd863b4a44bf14f8d27f5e8b7a9e597f3b1357df4"
+        },
+        {
+          "day": "2026-12-14",
+          "batch_id": "a5f08601dc404211c49ca6467ec74562740ed0dc4628f57b2e4a1f462b46175b",
+          "labels_sha256": "7a535f213ea9bef4bc9c7264f5d9276535cb146e48ebb58c014fe051bb700bfd"
+        },
+        {
+          "day": "2026-12-15",
+          "batch_id": "09ca2fd3522298c1aba15dc749cffbc4cdad72e2b86e90e23e28ebc1c0a6bed6",
+          "labels_sha256": "674df4cfffe75b2074c75f6aab056717ce52560b337ad8eb3a66a3b1c10d6d8f"
+        },
+        {
+          "day": "2026-12-16",
+          "batch_id": "da24ab069dbd0180e24017e2a7ed6ac671dd1c4e7b2703283b103508c5d85bb3",
+          "labels_sha256": "9a3120781e4ea9846655a9356b17ed91115bfe44bb37bdcc70636bbd036d0913"
+        },
+        {
+          "day": "2026-12-17",
+          "batch_id": "e18b2a6d9ff304392cad57abc86e6299644ac5d7b735dc3c7168a3a7d49bf45b",
+          "labels_sha256": "8d2aaf059bd788dda7bc696134d9a5e8fa7632f2d462a3af0efc7575164d0f2b"
+        },
+        {
+          "day": "2026-12-18",
+          "batch_id": "60c79daab845ced024e1c73066162c1d43e028b326b9dabefee6c1591bde145f",
+          "labels_sha256": "647a3093711bc5100cc729ff9d7fcfce02b109ab0a85031d152212ba9769fdee"
+        }
+      ],
+      "python": "3.13.15",
+      "pandas": "3.0.1",
+      "sklearn": "1.8.0",
+      "selection": "Maximum validation F1 per method. Test matrix rows true, columns predicted [0,1].",
+      "limitations": "Synthetic event times and injected patterns. Simulated history, no real fraud labels.",
+      "scores_sha256": "9981c9c45e15abc7be7cfadf37802d5dfa02ae4829587c44918f61180a6ed8fa",
+      "score_examples": [
+        {
+          "business_date": "2026-12-17",
+          "transaction_id": "T0",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.424795834301589,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-17",
+          "transaction_id": "T2500",
+          "rules_score": 0.1833329376077718,
+          "rules_flag": false,
+          "isolation_forest_score": 0.4324393105708828,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-17",
+          "transaction_id": "T5000",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.465733688136279,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-17",
+          "transaction_id": "T7500",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.432518252815984,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-18",
+          "transaction_id": "T0",
+          "rules_score": 0.25,
+          "rules_flag": false,
+          "isolation_forest_score": 0.5258184411688783,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-18",
+          "transaction_id": "T2500",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.43976459972852294,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-18",
+          "transaction_id": "T5000",
+          "rules_score": 0.39229462353144906,
+          "rules_flag": false,
+          "isolation_forest_score": 0.47016918273675495,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-18",
+          "transaction_id": "T7500",
+          "rules_score": 0.05261514090782182,
+          "rules_flag": false,
+          "isolation_forest_score": 0.4242324709149029,
+          "isolation_forest_flag": false
+        }
+      ],
+      "score_ranges": {
+        "rules_score": [
+          0.0,
+          13.647078604121859
+        ],
+        "isolation_forest_score": [
+          0.3633046209760805,
+          0.6902988889483436
+        ]
+      }
+    },
+    {
+      "features": [
+        "log_amount",
+        "account_prior_count",
+        "prior_mean_paise",
+        "prior_std_paise",
+        "prior_24h_paise",
+        "account_5m",
+        "merchant_5m",
+        "amount_z",
+        "pair_frequency"
+      ],
+      "model_parameters": {
+        "bootstrap": false,
+        "contamination": "auto",
+        "max_features": 1.0,
+        "max_samples": 512,
+        "n_estimators": 120,
+        "n_jobs": 1,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "feature_seconds": 5.51447419996839,
+      "splits": {
+        "train": {
+          "first": "2026-12-07",
+          "last": "2026-12-14",
+          "rows": 80000,
+          "anomalies": 1680
+        },
+        "validation": {
+          "first": "2026-12-15",
+          "last": "2026-12-16",
+          "rows": 20000,
+          "anomalies": 420
+        },
+        "test": {
+          "first": "2026-12-17",
+          "last": "2026-12-18",
+          "rows": 20000,
+          "anomalies": 420
+        }
+      },
+      "methods": {
+        "rules": {
+          "training_seconds": 0,
+          "inference_seconds": 0.005792399984784424,
+          "threshold": 0.9989460504592828,
+          "precision": 0.5687103594080338,
+          "recall": 0.6404761904761904,
+          "f1": 0.6024636058230683,
+          "pr_auc": 0.5632055992821207,
+          "average_precision": 0.566042381088894,
+          "confusion_matrix": [
+            [
+              19376,
+              204
+            ],
+            [
+              151,
+              269
+            ]
+          ],
+          "by_scenario": {
+            "account_pattern": {
+              "rows": 60,
+              "flagged": 20
+            },
+            "amount": {
+              "rows": 40,
+              "flagged": 36
+            },
+            "merchant": {
+              "rows": 200,
+              "flagged": 133
+            },
+            "normal": {
+              "rows": 19580,
+              "flagged": 204
+            },
+            "velocity": {
+              "rows": 120,
+              "flagged": 80
+            }
+          }
+        },
+        "isolation_forest": {
+          "training_seconds": 1.341561199980788,
+          "inference_seconds": 0.2571431999676861,
+          "threshold": 0.5642138223195377,
+          "precision": 0.4864864864864865,
+          "recall": 0.5142857142857142,
+          "f1": 0.5,
+          "pr_auc": 0.4940065031154318,
+          "average_precision": 0.4946558094411481,
+          "confusion_matrix": [
+            [
+              19352,
+              228
+            ],
+            [
+              204,
+              216
+            ]
+          ],
+          "by_scenario": {
+            "account_pattern": {
+              "rows": 60,
+              "flagged": 5
+            },
+            "amount": {
+              "rows": 40,
+              "flagged": 29
+            },
+            "merchant": {
+              "rows": 200,
+              "flagged": 111
+            },
+            "normal": {
+              "rows": 19580,
+              "flagged": 228
+            },
+            "velocity": {
+              "rows": 120,
+              "flagged": 71
+            }
+          }
+        }
+      },
+      "seed": 73,
+      "generator": "behavior-v1",
+      "rows_per_day": 10000,
+      "sources": [
+        {
+          "day": "2026-12-07",
+          "batch_id": "2e4b007650d391bfd7f999603d153f082893840e916935bdbeddd28a0416a286",
+          "labels_sha256": "4ecded57ed62eba2ab19577796d29364ec273091fe75afade0b87a0a5d377394"
+        },
+        {
+          "day": "2026-12-08",
+          "batch_id": "374a0c2a8c15364c12fc6f30729250e1fd948ca5ff9e07389f4a06f5bbff6649",
+          "labels_sha256": "6a2b004bf1f3a268cc886c33cf94a6da0b01a1d5a394dc6fd06767ac3f0b6f25"
+        },
+        {
+          "day": "2026-12-09",
+          "batch_id": "bfabd1bb5ba77b7755c4cb38fb546528c2f179fe01e477cbf155ab86efd4f9de",
+          "labels_sha256": "336228ce61346ae1a283c93a9cd29b9e764569ce28ba23247edbb89737507d38"
+        },
+        {
+          "day": "2026-12-10",
+          "batch_id": "47febc57fd2e269170f38746bc2670e65589e85a8e1380e9550ff211084fc4cc",
+          "labels_sha256": "68e0dfad560586eb2b9cebd9229351eedfde5831d04a2983e8a678e0318cfa04"
+        },
+        {
+          "day": "2026-12-11",
+          "batch_id": "29c79a1f89b15846059e5409a74e5d1e8142006b0b8adf266f1fa26b5387dbdd",
+          "labels_sha256": "87f4678b4edc644b507aff7666d8133f9431a00e11ad7a38b00410bd42decb43"
+        },
+        {
+          "day": "2026-12-12",
+          "batch_id": "8c0a20e50bec3f185a329409155117bda8ef0e35f9b03f05bba76a88d38e0a9b",
+          "labels_sha256": "334ae22176567cbb2c57ea2164f30e1ec4b8628f92006e3da0f8a75bed8d30ce"
+        },
+        {
+          "day": "2026-12-13",
+          "batch_id": "a61627b30356c13035a8de2500699411081199b74d96affaf3f363a896b936ae",
+          "labels_sha256": "8ddddb9f9d13d3dcff0feceedf65cbf4ca9e7af3885422fd2de66829466975f0"
+        },
+        {
+          "day": "2026-12-14",
+          "batch_id": "62f9bf4cf378d11e1ffcc34e18fb4a3f7acce060c27d0ba6de1daa10a12e7a43",
+          "labels_sha256": "355cb13165109ad6ac1e57bd830dd5300b1adc8cac14b6507e5be06f47f89bc0"
+        },
+        {
+          "day": "2026-12-15",
+          "batch_id": "59c785f33be78f51a6609ff103e3e341f4a7ce6d67b536479df95d1fd817aba1",
+          "labels_sha256": "75cacc4e6eb0f6e74d862f9b21ab29a2b9d827c5311675b0cec5493d4ab53426"
+        },
+        {
+          "day": "2026-12-16",
+          "batch_id": "ba8716cfe36b78a516203181c595da523bb292529c88ef63984f5987ff68787f",
+          "labels_sha256": "bab472337687aa3e727c72c479cc2ebfb683c3b35d71ec1920b09e4efaf80130"
+        },
+        {
+          "day": "2026-12-17",
+          "batch_id": "4d84a7321d954c2642264a851ec44343ce01080a92966e87aa1138014aaae116",
+          "labels_sha256": "de42385879d6a693da7d40ab24a0772f3c70f26f5a1905ad2b7e2815149355b9"
+        },
+        {
+          "day": "2026-12-18",
+          "batch_id": "7b5e38f69045105f4b736187623b06bdc3d91a09b29ad6aa03952402710617f2",
+          "labels_sha256": "dee5a2393f4b6e3fb8e78f6aeeb070e7aecae74b91ab86c6e78c997e01c08396"
+        }
+      ],
+      "python": "3.13.15",
+      "pandas": "3.0.1",
+      "sklearn": "1.8.0",
+      "selection": "Maximum validation F1 per method. Test matrix rows true, columns predicted [0,1].",
+      "limitations": "Synthetic event times and injected patterns. Simulated history, no real fraud labels.",
+      "scores_sha256": "83b9e14fa30163462abc554172fa8a50b86b7d09d912111a601f1850eb7f9f5f",
+      "score_examples": [
+        {
+          "business_date": "2026-12-17",
+          "transaction_id": "T0",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.535972763864854,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-17",
+          "transaction_id": "T2500",
+          "rules_score": 0.25,
+          "rules_flag": false,
+          "isolation_forest_score": 0.43847295893934,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-17",
+          "transaction_id": "T5000",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.45237648322600593,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-17",
+          "transaction_id": "T7500",
+          "rules_score": 0.25,
+          "rules_flag": false,
+          "isolation_forest_score": 0.43294464306582237,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-18",
+          "transaction_id": "T0",
+          "rules_score": 0.25,
+          "rules_flag": false,
+          "isolation_forest_score": 0.44901242367517114,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-18",
+          "transaction_id": "T2500",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.42542564761740126,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-18",
+          "transaction_id": "T5000",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.4283468063083573,
+          "isolation_forest_flag": false
+        },
+        {
+          "business_date": "2026-12-18",
+          "transaction_id": "T7500",
+          "rules_score": 0.0,
+          "rules_flag": false,
+          "isolation_forest_score": 0.4320849172330309,
+          "isolation_forest_flag": false
+        }
+      ],
+      "score_ranges": {
+        "rules_score": [
+          0.0,
+          20.244945765670536
+        ],
+        "isolation_forest_score": [
+          0.3753438423283462,
+          0.7034203306604232
+        ]
+      }
+    }
+  ]
+}

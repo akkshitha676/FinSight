@@ -1,0 +1,7 @@
+# Install Airflow with its release constraints first (see README).
+apache-airflow==3.4.1
+pandas==3.0.1
+pyarrow==23.0.1
+psycopg[binary]==3.3.3
+PyYAML==6.0.4
+scikit-learn==1.8.0

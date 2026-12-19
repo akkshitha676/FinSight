@@ -1,0 +1,11 @@
+**/.env*
+**/__pycache__/
+**/*.log
+include/state/
+**/*.sqlite*
+**/*.csv
+**/*.parquet
+**/*credentials*.json
+**/*.key
+**/*.pem
+.astro/

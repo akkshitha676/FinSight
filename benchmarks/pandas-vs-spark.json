@@ -1,0 +1,328 @@
+{
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+  "logical_processors": 16,
+  "visible_ram_bytes": 8138686464,
+  "python": "3.12.3",
+  "pandas": "3.0.1",
+  "pyarrow": "23.0.1",
+  "seed": 42,
+  "day": "2026-12-18",
+  "requested": [
+    10000,
+    100000,
+    1000000
+  ],
+  "methodology": "One local run per engine per size, Pandas first. Fresh processes, uncontrolled OS cache. ETL total includes hashes, session startup and stop, execution, writes and publication. Excludes CSV generation, Python process launch and output verification. Transform includes reading, validation and materialization. Writes include output projections. Plans show physical operators before caching. No database or cloud activity.",
+  "runs": [
+    {
+      "transactions": 10000,
+      "input_bytes": 774741,
+      "pandas": {
+        "startup_s": 0.0,
+        "write_s": 0.0513,
+        "transform_s": 0.1589,
+        "total_s": 0.2147,
+        "counts": {
+          "customers": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "merchants": {
+            "accepted": 100,
+            "rejected": 0
+          },
+          "accounts": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "transactions": {
+            "accepted": 10000,
+            "rejected": 20
+          },
+          "settlements": {
+            "accepted": 10000,
+            "rejected": 10
+          }
+        },
+        "batch_id": "4ceac4816ab61a31a8ca947bba2ca1aba0d6bdbad19b284a672093a17fb2b305",
+        "amounts_paise": {
+          "transactions": 24917817274,
+          "settlements": 24916206012
+        },
+        "curated_files": {
+          "customers": 1,
+          "merchants": 1,
+          "accounts": 1,
+          "transactions": 1,
+          "settlements": 1
+        }
+      },
+      "pyspark": {
+        "plans": {
+          "customers": "== Physical Plan ==\n* Project (9)\n+- Window (8)\n   +- * Sort (7)\n      +- Exchange (6)\n         +- * Project (5)\n            +- * Project (4)\n               +- * Project (3)\n                  +- * Project (2)\n                     +- Scan csv  (1)",
+          "merchants": "== Physical Plan ==\n* Project (9)\n+- Window (8)\n   +- * Sort (7)\n      +- Exchange (6)\n         +- * Project (5)\n            +- * Project (4)\n               +- * Project (3)\n                  +- * Project (2)\n                     +- Scan csv  (1)",
+          "accounts": "== Physical Plan ==\n* Project (24)\n+- Window (23)\n   +- * Sort (22)\n      +- Exchange (21)\n         +- * Project (20)\n            +- * Project (19)\n               +- * BroadcastHashJoin LeftOuter BuildRight (18)\n                  :- * Project (3)\n                  :  +- * Project (2)\n                  :     +- Scan csv  (1)\n                  +- BroadcastExchange (17)\n                     +- * Project (16)\n                        +- * Filter (15)\n                           +- InMemoryTableScan (4)\n                                 +- InMemoryRelation (5)\n                                       +- * Project (14)\n                                          +- Window (13)\n                                             +- * Sort (12)\n                                                +- Exchange (11)\n                                                   +- * Project (10)\n                                                      +- * Project (9)\n                                                         +- * Project (8)\n                                                            +- * Project (7)\n                                                               +- Scan csv  (6)",
+          "transactions": "== Physical Plan ==\n* Project (57)\n+- * Project (56)\n   +- Window (55)\n      +- * Sort (54)\n         +- Exchange (53)\n            +- * Project (52)\n               +- * Project (51)\n                  +- * Project (50)\n                     +- * BroadcastHashJoin LeftOuter BuildRight (49)\n                        :- * Project (34)\n                        :  +- * BroadcastHashJoin LeftOuter BuildRight (33)\n                        :     :- * Project (3)\n                        :     :  +- * Project (2)\n                        :     :     +- Scan csv  (1)\n                        :     +- BroadcastExchange (32)\n                        :        +- * Project (31)\n                        :           +- * Filter (30)\n                        :              +- InMemoryTableScan (4)\n                        :                    +- InMemoryRelation (5)\n                        :                          +- * Project (29)\n                        :                             +- Window (28)\n                        :                                +- * Sort (27)\n                        :                                   +- Exchange (26)\n                        :                                      +- * Project (25)\n                        :                                         +- * Project (24)\n                        :                                            +- * BroadcastHashJoin LeftOuter BuildRight (23)\n                        :                                               :- * Project (8)\n                        :                                               :  +- * Project (7)\n                        :                                               :     +- Scan csv  (6)\n                        :                                               +- BroadcastExchange (22)\n                        :                                                  +- * Project (21)\n                        :                                                     +- * Filter (20)\n                        :                                                        +- InMemoryTableScan (9)\n                        :                                                              +- InMemoryRelation (10)\n                        :                                                                    +- * Project (19)\n                        :                                                                       +- Window (18)\n                        :                                                                          +- * Sort (17)\n                        :                                                                             +- Exchange (16)\n                        :                                                                                +- * Project (15)\n                        :                                                                                   +- * Project (14)\n                        :                                                                                      +- * Project (13)\n                        :                                                                                         +- * Project (12)\n                        :                                                                                            +- Scan csv  (11)\n                        +- BroadcastExchange (48)\n                           +- * Project (47)\n                              +- * Filter (46)\n                                 +- InMemoryTableScan (35)\n                                       +- InMemoryRelation (36)\n                                             +- * Project (45)\n                                                +- Window (44)\n                                                   +- * Sort (43)\n                                                      +- Exchange (42)\n                                                         +- * Project (41)\n                                                            +- * Project (40)\n                                                               +- * Project (39)\n                                                                  +- * Project (38)\n                                                                     +- Scan csv  (37)",
+          "settlements": "== Physical Plan ==\n* Project (10)\n+- * Project (9)\n   +- Window (8)\n      +- * Sort (7)\n         +- Exchange (6)\n            +- * Project (5)\n               +- * Project (4)\n                  +- * Project (3)\n                     +- * Project (2)\n                        +- Scan csv  (1)"
+        },
+        "startup_s": 5.3103,
+        "write_s": 3.3851,
+        "version": "4.1.4",
+        "master": "local[2]",
+        "java": "21.0.13.1+2-LTS",
+        "driver_memory": "2g",
+        "shuffle_partitions": 4,
+        "partitions": {
+          "customers": 4,
+          "merchants": 4,
+          "accounts": 4,
+          "transactions": 4,
+          "settlements": 4
+        },
+        "transform_s": 10.5931,
+        "total_s": 20.0839,
+        "counts": {
+          "customers": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "merchants": {
+            "accepted": 100,
+            "rejected": 0
+          },
+          "accounts": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "transactions": {
+            "accepted": 10000,
+            "rejected": 20
+          },
+          "settlements": {
+            "accepted": 10000,
+            "rejected": 10
+          }
+        },
+        "batch_id": "4ceac4816ab61a31a8ca947bba2ca1aba0d6bdbad19b284a672093a17fb2b305",
+        "amounts_paise": {
+          "transactions": 24917817274,
+          "settlements": 24916206012
+        },
+        "curated_files": {
+          "customers": 1,
+          "merchants": 1,
+          "accounts": 1,
+          "transactions": 4,
+          "settlements": 4
+        }
+      }
+    },
+    {
+      "transactions": 100000,
+      "input_bytes": 7837068,
+      "pandas": {
+        "startup_s": 0.0,
+        "write_s": 0.2117,
+        "transform_s": 0.7551,
+        "total_s": 0.9812,
+        "counts": {
+          "customers": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "merchants": {
+            "accepted": 100,
+            "rejected": 0
+          },
+          "accounts": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "transactions": {
+            "accepted": 100000,
+            "rejected": 200
+          },
+          "settlements": {
+            "accepted": 100000,
+            "rejected": 100
+          }
+        },
+        "batch_id": "bc8076d5748e54cb50b14f7a499bd271545e2cffaa4d9fe15f341b9585a66cbc",
+        "amounts_paise": {
+          "transactions": 250069029288,
+          "settlements": 250042170715
+        },
+        "curated_files": {
+          "customers": 1,
+          "merchants": 1,
+          "accounts": 1,
+          "transactions": 3,
+          "settlements": 3
+        }
+      },
+      "pyspark": {
+        "plans": {
+          "customers": "== Physical Plan ==\n* Project (9)\n+- Window (8)\n   +- * Sort (7)\n      +- Exchange (6)\n         +- * Project (5)\n            +- * Project (4)\n               +- * Project (3)\n                  +- * Project (2)\n                     +- Scan csv  (1)",
+          "merchants": "== Physical Plan ==\n* Project (9)\n+- Window (8)\n   +- * Sort (7)\n      +- Exchange (6)\n         +- * Project (5)\n            +- * Project (4)\n               +- * Project (3)\n                  +- * Project (2)\n                     +- Scan csv  (1)",
+          "accounts": "== Physical Plan ==\n* Project (24)\n+- Window (23)\n   +- * Sort (22)\n      +- Exchange (21)\n         +- * Project (20)\n            +- * Project (19)\n               +- * BroadcastHashJoin LeftOuter BuildRight (18)\n                  :- * Project (3)\n                  :  +- * Project (2)\n                  :     +- Scan csv  (1)\n                  +- BroadcastExchange (17)\n                     +- * Project (16)\n                        +- * Filter (15)\n                           +- InMemoryTableScan (4)\n                                 +- InMemoryRelation (5)\n                                       +- * Project (14)\n                                          +- Window (13)\n                                             +- * Sort (12)\n                                                +- Exchange (11)\n                                                   +- * Project (10)\n                                                      +- * Project (9)\n                                                         +- * Project (8)\n                                                            +- * Project (7)\n                                                               +- Scan csv  (6)",
+          "transactions": "== Physical Plan ==\n* Project (57)\n+- * Project (56)\n   +- Window (55)\n      +- * Sort (54)\n         +- Exchange (53)\n            +- * Project (52)\n               +- * Project (51)\n                  +- * Project (50)\n                     +- * BroadcastHashJoin LeftOuter BuildRight (49)\n                        :- * Project (34)\n                        :  +- * BroadcastHashJoin LeftOuter BuildRight (33)\n                        :     :- * Project (3)\n                        :     :  +- * Project (2)\n                        :     :     +- Scan csv  (1)\n                        :     +- BroadcastExchange (32)\n                        :        +- * Project (31)\n                        :           +- * Filter (30)\n                        :              +- InMemoryTableScan (4)\n                        :                    +- InMemoryRelation (5)\n                        :                          +- * Project (29)\n                        :                             +- Window (28)\n                        :                                +- * Sort (27)\n                        :                                   +- Exchange (26)\n                        :                                      +- * Project (25)\n                        :                                         +- * Project (24)\n                        :                                            +- * BroadcastHashJoin LeftOuter BuildRight (23)\n                        :                                               :- * Project (8)\n                        :                                               :  +- * Project (7)\n                        :                                               :     +- Scan csv  (6)\n                        :                                               +- BroadcastExchange (22)\n                        :                                                  +- * Project (21)\n                        :                                                     +- * Filter (20)\n                        :                                                        +- InMemoryTableScan (9)\n                        :                                                              +- InMemoryRelation (10)\n                        :                                                                    +- * Project (19)\n                        :                                                                       +- Window (18)\n                        :                                                                          +- * Sort (17)\n                        :                                                                             +- Exchange (16)\n                        :                                                                                +- * Project (15)\n                        :                                                                                   +- * Project (14)\n                        :                                                                                      +- * Project (13)\n                        :                                                                                         +- * Project (12)\n                        :                                                                                            +- Scan csv  (11)\n                        +- BroadcastExchange (48)\n                           +- * Project (47)\n                              +- * Filter (46)\n                                 +- InMemoryTableScan (35)\n                                       +- InMemoryRelation (36)\n                                             +- * Project (45)\n                                                +- Window (44)\n                                                   +- * Sort (43)\n                                                      +- Exchange (42)\n                                                         +- * Project (41)\n                                                            +- * Project (40)\n                                                               +- * Project (39)\n                                                                  +- * Project (38)\n                                                                     +- Scan csv  (37)",
+          "settlements": "== Physical Plan ==\n* Project (10)\n+- * Project (9)\n   +- Window (8)\n      +- * Sort (7)\n         +- Exchange (6)\n            +- * Project (5)\n               +- * Project (4)\n                  +- * Project (3)\n                     +- * Project (2)\n                        +- Scan csv  (1)"
+        },
+        "startup_s": 5.1961,
+        "write_s": 3.4847,
+        "version": "4.1.4",
+        "master": "local[2]",
+        "java": "21.0.13.1+2-LTS",
+        "driver_memory": "2g",
+        "shuffle_partitions": 4,
+        "partitions": {
+          "customers": 4,
+          "merchants": 4,
+          "accounts": 4,
+          "transactions": 4,
+          "settlements": 4
+        },
+        "transform_s": 11.6101,
+        "total_s": 20.988,
+        "counts": {
+          "customers": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "merchants": {
+            "accepted": 100,
+            "rejected": 0
+          },
+          "accounts": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "transactions": {
+            "accepted": 100000,
+            "rejected": 200
+          },
+          "settlements": {
+            "accepted": 100000,
+            "rejected": 100
+          }
+        },
+        "batch_id": "bc8076d5748e54cb50b14f7a499bd271545e2cffaa4d9fe15f341b9585a66cbc",
+        "amounts_paise": {
+          "transactions": 250069029288,
+          "settlements": 250042170715
+        },
+        "curated_files": {
+          "customers": 1,
+          "merchants": 1,
+          "accounts": 1,
+          "transactions": 4,
+          "settlements": 4
+        }
+      }
+    },
+    {
+      "transactions": 1000000,
+      "input_bytes": 81163857,
+      "pandas": {
+        "startup_s": 0.0,
+        "write_s": 1.7932,
+        "transform_s": 6.5317,
+        "total_s": 8.4599,
+        "counts": {
+          "customers": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "merchants": {
+            "accepted": 100,
+            "rejected": 0
+          },
+          "accounts": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "transactions": {
+            "accepted": 1000000,
+            "rejected": 2000
+          },
+          "settlements": {
+            "accepted": 1000000,
+            "rejected": 1000
+          }
+        },
+        "batch_id": "fa8d709f94736c92eac06909de22e65efa778626fe0c6966b94599c2573cc2d4",
+        "amounts_paise": {
+          "transactions": 2500703429792,
+          "settlements": 2500556129558
+        },
+        "curated_files": {
+          "customers": 1,
+          "merchants": 1,
+          "accounts": 1,
+          "transactions": 21,
+          "settlements": 21
+        }
+      },
+      "pyspark": {
+        "plans": {
+          "customers": "== Physical Plan ==\n* Project (9)\n+- Window (8)\n   +- * Sort (7)\n      +- Exchange (6)\n         +- * Project (5)\n            +- * Project (4)\n               +- * Project (3)\n                  +- * Project (2)\n                     +- Scan csv  (1)",
+          "merchants": "== Physical Plan ==\n* Project (9)\n+- Window (8)\n   +- * Sort (7)\n      +- Exchange (6)\n         +- * Project (5)\n            +- * Project (4)\n               +- * Project (3)\n                  +- * Project (2)\n                     +- Scan csv  (1)",
+          "accounts": "== Physical Plan ==\n* Project (24)\n+- Window (23)\n   +- * Sort (22)\n      +- Exchange (21)\n         +- * Project (20)\n            +- * Project (19)\n               +- * BroadcastHashJoin LeftOuter BuildRight (18)\n                  :- * Project (3)\n                  :  +- * Project (2)\n                  :     +- Scan csv  (1)\n                  +- BroadcastExchange (17)\n                     +- * Project (16)\n                        +- * Filter (15)\n                           +- InMemoryTableScan (4)\n                                 +- InMemoryRelation (5)\n                                       +- * Project (14)\n                                          +- Window (13)\n                                             +- * Sort (12)\n                                                +- Exchange (11)\n                                                   +- * Project (10)\n                                                      +- * Project (9)\n                                                         +- * Project (8)\n                                                            +- * Project (7)\n                                                               +- Scan csv  (6)",
+          "transactions": "== Physical Plan ==\n* Project (57)\n+- * Project (56)\n   +- Window (55)\n      +- * Sort (54)\n         +- Exchange (53)\n            +- * Project (52)\n               +- * Project (51)\n                  +- * Project (50)\n                     +- * BroadcastHashJoin LeftOuter BuildRight (49)\n                        :- * Project (34)\n                        :  +- * BroadcastHashJoin LeftOuter BuildRight (33)\n                        :     :- * Project (3)\n                        :     :  +- * Project (2)\n                        :     :     +- Scan csv  (1)\n                        :     +- BroadcastExchange (32)\n                        :        +- * Project (31)\n                        :           +- * Filter (30)\n                        :              +- InMemoryTableScan (4)\n                        :                    +- InMemoryRelation (5)\n                        :                          +- * Project (29)\n                        :                             +- Window (28)\n                        :                                +- * Sort (27)\n                        :                                   +- Exchange (26)\n                        :                                      +- * Project (25)\n                        :                                         +- * Project (24)\n                        :                                            +- * BroadcastHashJoin LeftOuter BuildRight (23)\n                        :                                               :- * Project (8)\n                        :                                               :  +- * Project (7)\n                        :                                               :     +- Scan csv  (6)\n                        :                                               +- BroadcastExchange (22)\n                        :                                                  +- * Project (21)\n                        :                                                     +- * Filter (20)\n                        :                                                        +- InMemoryTableScan (9)\n                        :                                                              +- InMemoryRelation (10)\n                        :                                                                    +- * Project (19)\n                        :                                                                       +- Window (18)\n                        :                                                                          +- * Sort (17)\n                        :                                                                             +- Exchange (16)\n                        :                                                                                +- * Project (15)\n                        :                                                                                   +- * Project (14)\n                        :                                                                                      +- * Project (13)\n                        :                                                                                         +- * Project (12)\n                        :                                                                                            +- Scan csv  (11)\n                        +- BroadcastExchange (48)\n                           +- * Project (47)\n                              +- * Filter (46)\n                                 +- InMemoryTableScan (35)\n                                       +- InMemoryRelation (36)\n                                             +- * Project (45)\n                                                +- Window (44)\n                                                   +- * Sort (43)\n                                                      +- Exchange (42)\n                                                         +- * Project (41)\n                                                            +- * Project (40)\n                                                               +- * Project (39)\n                                                                  +- * Project (38)\n                                                                     +- Scan csv  (37)",
+          "settlements": "== Physical Plan ==\n* Project (10)\n+- * Project (9)\n   +- Window (8)\n      +- * Sort (7)\n         +- Exchange (6)\n            +- * Project (5)\n               +- * Project (4)\n                  +- * Project (3)\n                     +- * Project (2)\n                        +- Scan csv  (1)"
+        },
+        "startup_s": 5.2637,
+        "write_s": 5.6419,
+        "version": "4.1.4",
+        "master": "local[2]",
+        "java": "21.0.13.1+2-LTS",
+        "driver_memory": "2g",
+        "shuffle_partitions": 4,
+        "partitions": {
+          "customers": 4,
+          "merchants": 4,
+          "accounts": 4,
+          "transactions": 4,
+          "settlements": 4
+        },
+        "transform_s": 23.977,
+        "total_s": 35.8686,
+        "counts": {
+          "customers": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "merchants": {
+            "accepted": 100,
+            "rejected": 0
+          },
+          "accounts": {
+            "accepted": 1000,
+            "rejected": 0
+          },
+          "transactions": {
+            "accepted": 1000000,
+            "rejected": 2000
+          },
+          "settlements": {
+            "accepted": 1000000,
+            "rejected": 1000
+          }
+        },
+        "batch_id": "fa8d709f94736c92eac06909de22e65efa778626fe0c6966b94599c2573cc2d4",
+        "amounts_paise": {
+          "transactions": 2500703429792,
+          "settlements": 2500556129558
+        },
+        "curated_files": {
+          "customers": 1,
+          "merchants": 1,
+          "accounts": 1,
+          "transactions": 4,
+          "settlements": 4
+        }
+      }
+    }
+  ]
+}

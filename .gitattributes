@@ -1,0 +1,2 @@
+*.sh text eol=lf
+config/financial_report.yaml text eol=lf

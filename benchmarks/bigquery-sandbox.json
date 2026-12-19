@@ -1,0 +1,26 @@
+{
+  "source": "Operator-reported live BigQuery Sandbox verification",
+  "billing_enabled": false,
+  "transport": "direct local Parquet",
+  "transactions": 10000,
+  "settlements": 10000,
+  "ingestion": "COMMITTED",
+  "replay": "SKIPPED",
+  "checks_passed": [
+    "counts",
+    "daily",
+    "merchant",
+    "rolling",
+    "exceptions",
+    "outcomes",
+    "quality"
+  ],
+  "independently_verified_exceptions": 50,
+  "rejected": {
+    "transactions": 20,
+    "settlements": 10
+  },
+  "financial_results_match": true,
+  "dry_run_estimates": "Each analytical query below 2 MB. Exact bytes and elapsed times unavailable.",
+  "cloud_storage": "mock tested only"
+}

@@ -1,0 +1,934 @@
+{
+  "airflow": "3.4.1",
+  "python": "3.12.3",
+  "mode": "airflow dags test, in-process task execution, local SQLite, no scheduler",
+  "runs": [
+    {
+      "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+      "state": "success",
+      "data_interval_start": "2026-12-14 00:00:00.000000",
+      "data_interval_end": "2026-12-15 00:00:00.000000",
+      "tasks": {
+        "generate": {
+          "task_id": "generate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 4.3754
+        },
+        "validate_schema": {
+          "task_id": "validate_schema",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0972
+        },
+        "process": {
+          "task_id": "process",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.3152
+        },
+        "quality_gate": {
+          "task_id": "quality_gate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0773
+        },
+        "load_warehouse": {
+          "task_id": "load_warehouse",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.1513
+        },
+        "reconcile": {
+          "task_id": "reconcile",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0633
+        },
+        "report": {
+          "task_id": "report",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0391
+        },
+        "audit": {
+          "task_id": "audit",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.035
+        }
+      },
+      "case": "first",
+      "parameters": {
+        "count": 10000,
+        "engine": "pandas",
+        "max_reject_rate": 0.01
+      },
+      "exit_code": 0,
+      "events": [
+        {
+          "stage": "generate",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab"
+        },
+        {
+          "stage": "validate_schema",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab"
+        },
+        {
+          "stage": "process",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab"
+        },
+        {
+          "stage": "quality_gate",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "rejected": 30
+        },
+        {
+          "stage": "load_warehouse",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "rejected": 30,
+          "load_status": "COMMITTED"
+        },
+        {
+          "stage": "reconcile",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "outcomes": {
+            "AMOUNT_MISMATCH": {
+              "records": 10,
+              "net_paise": 10,
+              "absolute_paise": 10
+            },
+            "DUPLICATE_POSTING": {
+              "records": 10,
+              "net_paise": 26473381,
+              "absolute_paise": 26473381
+            },
+            "MATCHED": {
+              "records": 9950,
+              "net_paise": 0,
+              "absolute_paise": 0
+            },
+            "MISSING_SETTLEMENT": {
+              "records": 10,
+              "net_paise": -28988441,
+              "absolute_paise": 28988441
+            },
+            "NOT_APPLICABLE": {
+              "records": 10,
+              "net_paise": 0,
+              "absolute_paise": 0
+            },
+            "ORPHAN_SETTLEMENT": {
+              "records": 10,
+              "net_paise": 30801431,
+              "absolute_paise": 30801431
+            },
+            "UNEXPECTED_SETTLEMENT": {
+              "records": 10,
+              "net_paise": 28107155,
+              "absolute_paise": 28107155
+            }
+          }
+        },
+        {
+          "stage": "report",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "exceptions": 50
+        },
+        {
+          "stage": "audit",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:04.781023+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "exceptions": 50
+        }
+      ],
+      "counts": {
+        "batches": 1,
+        "fact_transactions": 10000,
+        "fact_settlements": 10000
+      },
+      "exceptions": 50
+    },
+    {
+      "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+      "state": "success",
+      "data_interval_start": "2026-12-14 00:00:00.000000",
+      "data_interval_end": "2026-12-15 00:00:00.000000",
+      "tasks": {
+        "generate": {
+          "task_id": "generate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 4.0399
+        },
+        "validate_schema": {
+          "task_id": "validate_schema",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.107
+        },
+        "process": {
+          "task_id": "process",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.08
+        },
+        "quality_gate": {
+          "task_id": "quality_gate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0935
+        },
+        "load_warehouse": {
+          "task_id": "load_warehouse",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0691
+        },
+        "reconcile": {
+          "task_id": "reconcile",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.1252
+        },
+        "report": {
+          "task_id": "report",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0814
+        },
+        "audit": {
+          "task_id": "audit",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0682
+        }
+      },
+      "case": "replay",
+      "parameters": {
+        "count": 10000,
+        "engine": "pandas",
+        "max_reject_rate": 0.01
+      },
+      "exit_code": 0,
+      "events": [
+        {
+          "stage": "generate",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab"
+        },
+        {
+          "stage": "validate_schema",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab"
+        },
+        {
+          "stage": "process",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab"
+        },
+        {
+          "stage": "quality_gate",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "rejected": 30
+        },
+        {
+          "stage": "load_warehouse",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "rejected": 30,
+          "load_status": "SKIPPED"
+        },
+        {
+          "stage": "reconcile",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "outcomes": {
+            "AMOUNT_MISMATCH": {
+              "records": 10,
+              "net_paise": 10,
+              "absolute_paise": 10
+            },
+            "DUPLICATE_POSTING": {
+              "records": 10,
+              "net_paise": 26473381,
+              "absolute_paise": 26473381
+            },
+            "MATCHED": {
+              "records": 9950,
+              "net_paise": 0,
+              "absolute_paise": 0
+            },
+            "MISSING_SETTLEMENT": {
+              "records": 10,
+              "net_paise": -28988441,
+              "absolute_paise": 28988441
+            },
+            "NOT_APPLICABLE": {
+              "records": 10,
+              "net_paise": 0,
+              "absolute_paise": 0
+            },
+            "ORPHAN_SETTLEMENT": {
+              "records": 10,
+              "net_paise": 30801431,
+              "absolute_paise": 30801431
+            },
+            "UNEXPECTED_SETTLEMENT": {
+              "records": 10,
+              "net_paise": 28107155,
+              "absolute_paise": 28107155
+            }
+          }
+        },
+        {
+          "stage": "report",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "exceptions": 50
+        },
+        {
+          "stage": "audit",
+          "day": "2026-12-14",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:15.354103+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "f619a2686ef350c3542b3bcce457d9033feede3fff254273dab310d316f396ab",
+          "exceptions": 50
+        }
+      ],
+      "counts": {
+        "batches": 1,
+        "fact_transactions": 10000,
+        "fact_settlements": 10000
+      },
+      "exceptions": 50
+    },
+    {
+      "run_id": "manual__2026-12-18T13:51:26.431922+00:00",
+      "state": "failed",
+      "data_interval_start": "2026-12-15 00:00:00.000000",
+      "data_interval_end": "2026-12-16 00:00:00.000000",
+      "tasks": {
+        "generate": {
+          "task_id": "generate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 4.3477
+        },
+        "validate_schema": {
+          "task_id": "validate_schema",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0947
+        },
+        "process": {
+          "task_id": "process",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.2909
+        },
+        "quality_gate": {
+          "task_id": "quality_gate",
+          "state": "failed",
+          "try_number": 1,
+          "seconds": 0.0954
+        },
+        "load_warehouse": {
+          "task_id": "load_warehouse",
+          "state": "upstream_failed",
+          "try_number": 0,
+          "seconds": 0.0
+        },
+        "reconcile": {
+          "task_id": "reconcile",
+          "state": "upstream_failed",
+          "try_number": 0,
+          "seconds": 0.0
+        },
+        "report": {
+          "task_id": "report",
+          "state": "upstream_failed",
+          "try_number": 0,
+          "seconds": 0.0
+        },
+        "audit": {
+          "task_id": "audit",
+          "state": "upstream_failed",
+          "try_number": 0,
+          "seconds": 0.0
+        }
+      },
+      "case": "blocked",
+      "parameters": {
+        "count": 10000,
+        "engine": "pandas",
+        "max_reject_rate": 0
+      },
+      "exit_code": 1,
+      "events": [
+        {
+          "stage": "generate",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:26.431922+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756"
+        },
+        {
+          "stage": "validate_schema",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:26.431922+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756"
+        },
+        {
+          "stage": "process",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:26.431922+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756"
+        },
+        {
+          "stage": "quality_gate",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:26.431922+00:00",
+          "attempt": 1,
+          "status": "error",
+          "error_type": "InvalidBatch",
+          "reason": "transactions rejected=20 total=10020 limit=0"
+        }
+      ],
+      "warehouse_created": false,
+      "failure_log_extract": "2026-12-18T13:51:32.047912Z [error] finsight_failure {\"task\": \"quality_gate\", \"run\": \"manual__2026-12-18T13:51:26.431922+00:00\", \"try_no\": 1}"
+    },
+    {
+      "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+      "state": "success",
+      "data_interval_start": "2026-12-15 00:00:00.000000",
+      "data_interval_end": "2026-12-16 00:00:00.000000",
+      "tasks": {
+        "generate": {
+          "task_id": "generate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 4.0215
+        },
+        "validate_schema": {
+          "task_id": "validate_schema",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0524
+        },
+        "process": {
+          "task_id": "process",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0368
+        },
+        "quality_gate": {
+          "task_id": "quality_gate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0473
+        },
+        "load_warehouse": {
+          "task_id": "load_warehouse",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.1945
+        },
+        "reconcile": {
+          "task_id": "reconcile",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0558
+        },
+        "report": {
+          "task_id": "report",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0575
+        },
+        "audit": {
+          "task_id": "audit",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0422
+        }
+      },
+      "case": "recovered",
+      "parameters": {
+        "count": 10000,
+        "engine": "pandas",
+        "max_reject_rate": 0.01
+      },
+      "exit_code": 0,
+      "events": [
+        {
+          "stage": "generate",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756"
+        },
+        {
+          "stage": "validate_schema",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756"
+        },
+        {
+          "stage": "process",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756"
+        },
+        {
+          "stage": "quality_gate",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756",
+          "rejected": 30
+        },
+        {
+          "stage": "load_warehouse",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756",
+          "rejected": 30,
+          "load_status": "COMMITTED"
+        },
+        {
+          "stage": "reconcile",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756",
+          "outcomes": {
+            "AMOUNT_MISMATCH": {
+              "records": 10,
+              "net_paise": 10,
+              "absolute_paise": 10
+            },
+            "DUPLICATE_POSTING": {
+              "records": 10,
+              "net_paise": 26473381,
+              "absolute_paise": 26473381
+            },
+            "MATCHED": {
+              "records": 9950,
+              "net_paise": 0,
+              "absolute_paise": 0
+            },
+            "MISSING_SETTLEMENT": {
+              "records": 10,
+              "net_paise": -28988441,
+              "absolute_paise": 28988441
+            },
+            "NOT_APPLICABLE": {
+              "records": 10,
+              "net_paise": 0,
+              "absolute_paise": 0
+            },
+            "ORPHAN_SETTLEMENT": {
+              "records": 10,
+              "net_paise": 30801431,
+              "absolute_paise": 30801431
+            },
+            "UNEXPECTED_SETTLEMENT": {
+              "records": 10,
+              "net_paise": 28107155,
+              "absolute_paise": 28107155
+            }
+          }
+        },
+        {
+          "stage": "report",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756",
+          "exceptions": 50
+        },
+        {
+          "stage": "audit",
+          "day": "2026-12-15",
+          "engine": "pandas",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:40.495145+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "26ee5cdaa1780ed9753ba8b52bcf2b7227964cce4a2b2acd5afb8ac79d314756",
+          "exceptions": 50
+        }
+      ],
+      "counts": {
+        "batches": 1,
+        "fact_transactions": 10000,
+        "fact_settlements": 10000
+      },
+      "exceptions": 50
+    },
+    {
+      "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+      "state": "success",
+      "data_interval_start": "2026-12-16 00:00:00.000000",
+      "data_interval_end": "2026-12-17 00:00:00.000000",
+      "tasks": {
+        "generate": {
+          "task_id": "generate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 4.1565
+        },
+        "validate_schema": {
+          "task_id": "validate_schema",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.045
+        },
+        "process": {
+          "task_id": "process",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 17.6839
+        },
+        "quality_gate": {
+          "task_id": "quality_gate",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.1193
+        },
+        "load_warehouse": {
+          "task_id": "load_warehouse",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.3372
+        },
+        "reconcile": {
+          "task_id": "reconcile",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0982
+        },
+        "report": {
+          "task_id": "report",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0362
+        },
+        "audit": {
+          "task_id": "audit",
+          "state": "success",
+          "try_number": 1,
+          "seconds": 0.0381
+        }
+      },
+      "case": "spark",
+      "parameters": {
+        "count": 10000,
+        "engine": "pyspark",
+        "max_reject_rate": 0.01
+      },
+      "exit_code": 0,
+      "events": [
+        {
+          "stage": "generate",
+          "day": "2026-12-16",
+          "engine": "pyspark",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "52a5b524407703a9939c7db442222d40c153dd531b7602a5cae125050c384e7f"
+        },
+        {
+          "stage": "validate_schema",
+          "day": "2026-12-16",
+          "engine": "pyspark",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+          "attempt": 1,
+          "status": "success",
+          "seed": 42,
+          "batch_id": "52a5b524407703a9939c7db442222d40c153dd531b7602a5cae125050c384e7f"
+        },
+        {
+          "stage": "process",
+          "day": "2026-12-16",
+          "engine": "pyspark",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "52a5b524407703a9939c7db442222d40c153dd531b7602a5cae125050c384e7f"
+        },
+        {
+          "stage": "quality_gate",
+          "day": "2026-12-16",
+          "engine": "pyspark",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "52a5b524407703a9939c7db442222d40c153dd531b7602a5cae125050c384e7f",
+          "rejected": 30
+        },
+        {
+          "stage": "load_warehouse",
+          "day": "2026-12-16",
+          "engine": "pyspark",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "52a5b524407703a9939c7db442222d40c153dd531b7602a5cae125050c384e7f",
+          "rejected": 30,
+          "load_status": "COMMITTED"
+        },
+        {
+          "stage": "reconcile",
+          "day": "2026-12-16",
+          "engine": "pyspark",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "52a5b524407703a9939c7db442222d40c153dd531b7602a5cae125050c384e7f",
+          "outcomes": {
+            "AMOUNT_MISMATCH": {
+              "records": 10,
+              "net_paise": 10,
+              "absolute_paise": 10
+            },
+            "DUPLICATE_POSTING": {
+              "records": 10,
+              "net_paise": 26473381,
+              "absolute_paise": 26473381
+            },
+            "MATCHED": {
+              "records": 9950,
+              "net_paise": 0,
+              "absolute_paise": 0
+            },
+            "MISSING_SETTLEMENT": {
+              "records": 10,
+              "net_paise": -28988441,
+              "absolute_paise": 28988441
+            },
+            "NOT_APPLICABLE": {
+              "records": 10,
+              "net_paise": 0,
+              "absolute_paise": 0
+            },
+            "ORPHAN_SETTLEMENT": {
+              "records": 10,
+              "net_paise": 30801431,
+              "absolute_paise": 30801431
+            },
+            "UNEXPECTED_SETTLEMENT": {
+              "records": 10,
+              "net_paise": 28107155,
+              "absolute_paise": 28107155
+            }
+          }
+        },
+        {
+          "stage": "report",
+          "day": "2026-12-16",
+          "engine": "pyspark",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "52a5b524407703a9939c7db442222d40c153dd531b7602a5cae125050c384e7f",
+          "exceptions": 50
+        },
+        {
+          "stage": "audit",
+          "day": "2026-12-16",
+          "engine": "pyspark",
+          "warehouse": "local",
+          "count": 10000,
+          "run_id": "manual__2026-12-18T13:51:50.166537+00:00",
+          "attempt": 1,
+          "status": "success",
+          "batch_id": "52a5b524407703a9939c7db442222d40c153dd531b7602a5cae125050c384e7f",
+          "exceptions": 50
+        }
+      ],
+      "counts": {
+        "batches": 1,
+        "fact_transactions": 10000,
+        "fact_settlements": 10000
+      },
+      "exceptions": 50
+    }
+  ],
+  "source": "Airflow metadata task instances and per-attempt structured events. Local paths and raw log files excluded."
+}

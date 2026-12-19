@@ -1,0 +1,11 @@
+# Isolated Ubuntu WSL2 environment, Python 3.12
+numpy==2.5.5
+pandas==3.0.1
+psycopg==3.3.3
+psycopg-binary==3.3.3
+py4j==0.10.9.9
+pyarrow==23.0.1
+pyspark==4.1.4
+python-dateutil==4.0.0
+typing_extensions==4.16.0
+tzdata==2026.6

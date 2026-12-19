@@ -1,0 +1,874 @@
+{
+  "started": "2026-12-18T10:50:08.263002+00:00",
+  "postgres": "17.12",
+  "work_mem": "4MB",
+  "python": "3.13.15",
+  "os": "Windows-11-10.0.26300-SP0",
+  "psycopg": "3.3.3",
+  "seed": 42,
+  "runs": [
+    {
+      "transactions": 10000,
+      "ingestion_seconds": 1.1462,
+      "replay_seconds": 0.0702,
+      "counts_after_replay": {
+        "dim_date": 1,
+        "batches": 1,
+        "quality": 5,
+        "dim_customers": 1000,
+        "dim_accounts": 1000,
+        "dim_merchants": 100,
+        "fact_transactions": 10000,
+        "fact_settlements": 10000,
+        "ingestion_audit": 2
+      },
+      "audit": [
+        "COMMITTED",
+        "SKIPPED"
+      ],
+      "outcomes": [
+        [
+          "MATCHED",
+          9950,
+          0,
+          0
+        ],
+        [
+          "NOT_APPLICABLE",
+          10,
+          0,
+          0
+        ],
+        [
+          "AMOUNT_MISMATCH",
+          10,
+          10,
+          10
+        ],
+        [
+          "DUPLICATE_POSTING",
+          10,
+          26473381,
+          26473381
+        ],
+        [
+          "MISSING_SETTLEMENT",
+          10,
+          -28988441,
+          28988441
+        ],
+        [
+          "ORPHAN_SETTLEMENT",
+          10,
+          30801431,
+          30801431
+        ],
+        [
+          "UNEXPECTED_SETTLEMENT",
+          10,
+          28107155,
+          28107155
+        ]
+      ],
+      "approved_paise": 24859812476,
+      "history_checked": true,
+      "verified": true,
+      "queries": {
+        "daily": {
+          "milliseconds": [
+            6.825,
+            6.12,
+            5.245
+          ],
+          "rows": 1
+        },
+        "merchant": {
+          "milliseconds": [
+            11.382,
+            12.432,
+            14.751
+          ],
+          "rows": 100,
+          "server_ms": 14.841,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "WindowAgg",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 14.748
+            },
+            {
+              "Node Type": "Sort",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 14.599,
+              "Sort Method": "quicksort",
+              "Sort Space Type": "Memory"
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 14.395,
+              "Disk Usage": 0
+            },
+            {
+              "Node Type": "Hash Join",
+              "Join Type": "Inner",
+              "Plan Rows": 9980,
+              "Actual Rows": 9980,
+              "Actual Loops": 1,
+              "Actual Total Time": 7.363
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_transactions",
+              "Plan Rows": 9980,
+              "Actual Rows": 9980,
+              "Actual Loops": 1,
+              "Actual Total Time": 2.79,
+              "Rows Removed by Filter": 20
+            },
+            {
+              "Node Type": "Hash",
+              "Plan Rows": 100,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 0.044,
+              "Hash Batches": 1
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "dim_merchants",
+              "Plan Rows": 100,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 0.019
+            }
+          ]
+        },
+        "rolling": {
+          "milliseconds": [
+            21.659,
+            20.317,
+            16.652
+          ],
+          "rows": 1000,
+          "server_ms": 14.582,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "WindowAgg",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "Actual Total Time": 14.295
+            },
+            {
+              "Node Type": "Sort",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "Actual Total Time": 11.19,
+              "Sort Method": "quicksort",
+              "Sort Space Type": "Memory"
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "Actual Total Time": 6.889,
+              "Disk Usage": 0
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_transactions",
+              "Plan Rows": 9980,
+              "Actual Rows": 9980,
+              "Actual Loops": 1,
+              "Actual Total Time": 2.246,
+              "Rows Removed by Filter": 20
+            }
+          ]
+        },
+        "quality": {
+          "milliseconds": [
+            0.873,
+            0.234,
+            0.177
+          ],
+          "rows": 5
+        },
+        "outcomes": {
+          "milliseconds": [
+            39.16,
+            38.232,
+            39.683
+          ],
+          "rows": 7
+        },
+        "exceptions": {
+          "milliseconds": [
+            35.627,
+            33.171,
+            31.954
+          ],
+          "rows": 50,
+          "server_ms": 36.435,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "Subquery Scan",
+              "Plan Rows": 9900,
+              "Actual Rows": 50,
+              "Actual Loops": 1,
+              "Actual Total Time": 33.855
+            },
+            {
+              "Node Type": "Hash Join",
+              "Join Type": "Full",
+              "Plan Rows": 9900,
+              "Actual Rows": 50,
+              "Actual Loops": 1,
+              "Actual Total Time": 33.841,
+              "Rows Removed by Filter": 9960
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_transactions",
+              "Plan Rows": 10000,
+              "Actual Rows": 10000,
+              "Actual Loops": 1,
+              "Actual Total Time": 1.616
+            },
+            {
+              "Node Type": "Hash",
+              "Plan Rows": 9990,
+              "Actual Rows": 9990,
+              "Actual Loops": 1,
+              "Actual Total Time": 19.591,
+              "Hash Batches": 1
+            },
+            {
+              "Node Type": "Subquery Scan",
+              "Plan Rows": 9990,
+              "Actual Rows": 9990,
+              "Actual Loops": 1,
+              "Actual Total Time": 15.682
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 9990,
+              "Actual Rows": 9990,
+              "Actual Loops": 1,
+              "Actual Total Time": 14.022,
+              "Disk Usage": 0
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_settlements",
+              "Plan Rows": 10000,
+              "Actual Rows": 10000,
+              "Actual Loops": 1,
+              "Actual Total Time": 1.294
+            }
+          ]
+        }
+      }
+    },
+    {
+      "transactions": 100000,
+      "ingestion_seconds": 15.8605,
+      "replay_seconds": 0.0505,
+      "counts_after_replay": {
+        "dim_date": 1,
+        "batches": 1,
+        "quality": 5,
+        "dim_customers": 1000,
+        "dim_accounts": 1000,
+        "dim_merchants": 100,
+        "fact_transactions": 100000,
+        "fact_settlements": 100000,
+        "ingestion_audit": 2
+      },
+      "audit": [
+        "COMMITTED",
+        "SKIPPED"
+      ],
+      "outcomes": [
+        [
+          "MATCHED",
+          99500,
+          0,
+          0
+        ],
+        [
+          "NOT_APPLICABLE",
+          100,
+          0,
+          0
+        ],
+        [
+          "AMOUNT_MISMATCH",
+          100,
+          100,
+          100
+        ],
+        [
+          "DUPLICATE_POSTING",
+          100,
+          248146600,
+          248146600
+        ],
+        [
+          "MISSING_SETTLEMENT",
+          100,
+          -268114960,
+          268114960
+        ],
+        [
+          "ORPHAN_SETTLEMENT",
+          100,
+          258978246,
+          258978246
+        ],
+        [
+          "UNEXPECTED_SETTLEMENT",
+          100,
+          278913391,
+          278913391
+        ]
+      ],
+      "approved_paise": 249524247338,
+      "history_checked": false,
+      "verified": true,
+      "queries": {
+        "daily": {
+          "milliseconds": [
+            55.168,
+            62.418,
+            76.938
+          ],
+          "rows": 1
+        },
+        "merchant": {
+          "milliseconds": [
+            136.41,
+            135.202,
+            144.694
+          ],
+          "rows": 100,
+          "server_ms": 143.561,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "WindowAgg",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 143.481
+            },
+            {
+              "Node Type": "Sort",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 143.337,
+              "Sort Method": "quicksort",
+              "Sort Space Type": "Memory"
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 143.141,
+              "Disk Usage": 0
+            },
+            {
+              "Node Type": "Hash Join",
+              "Join Type": "Inner",
+              "Plan Rows": 99790,
+              "Actual Rows": 99800,
+              "Actual Loops": 1,
+              "Actual Total Time": 76.581
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_transactions",
+              "Plan Rows": 99790,
+              "Actual Rows": 99800,
+              "Actual Loops": 1,
+              "Actual Total Time": 28.746,
+              "Rows Removed by Filter": 200
+            },
+            {
+              "Node Type": "Hash",
+              "Plan Rows": 100,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 0.035,
+              "Hash Batches": 1
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "dim_merchants",
+              "Plan Rows": 100,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 0.015
+            }
+          ]
+        },
+        "rolling": {
+          "milliseconds": [
+            86.03,
+            82.488,
+            83.981
+          ],
+          "rows": 1000,
+          "server_ms": 92.462,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "WindowAgg",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "Actual Total Time": 92.077
+            },
+            {
+              "Node Type": "Sort",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "Actual Total Time": 89.008,
+              "Sort Method": "quicksort",
+              "Sort Space Type": "Memory"
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "Actual Total Time": 83.272,
+              "Disk Usage": 0
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_transactions",
+              "Plan Rows": 99790,
+              "Actual Rows": 99800,
+              "Actual Loops": 1,
+              "Actual Total Time": 28.4,
+              "Rows Removed by Filter": 200
+            }
+          ]
+        },
+        "quality": {
+          "milliseconds": [
+            1.94,
+            0.991,
+            0.627
+          ],
+          "rows": 5
+        },
+        "outcomes": {
+          "milliseconds": [
+            492.262,
+            507.862,
+            823.028
+          ],
+          "rows": 7
+        },
+        "exceptions": {
+          "milliseconds": [
+            480.681,
+            432.134,
+            374.98
+          ],
+          "rows": 500,
+          "server_ms": 452.136,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "Subquery Scan",
+              "Plan Rows": 99000,
+              "Actual Rows": 500,
+              "Actual Loops": 1,
+              "Actual Total Time": 450.08
+            },
+            {
+              "Node Type": "Hash Join",
+              "Join Type": "Full",
+              "Plan Rows": 99000,
+              "Actual Rows": 500,
+              "Actual Loops": 1,
+              "Actual Total Time": 449.887,
+              "Rows Removed by Filter": 99600
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 99868,
+              "Actual Rows": 99900,
+              "Actual Loops": 1,
+              "Actual Total Time": 208.369
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "fact_settlements",
+              "Index Name": "settlement_lookup",
+              "Plan Rows": 100000,
+              "Actual Rows": 100000,
+              "Actual Loops": 1,
+              "Actual Total Time": 62.261
+            },
+            {
+              "Node Type": "Hash",
+              "Plan Rows": 100000,
+              "Actual Rows": 100000,
+              "Actual Loops": 1,
+              "Actual Total Time": 65.391,
+              "Hash Batches": 1
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_transactions",
+              "Plan Rows": 100000,
+              "Actual Rows": 100000,
+              "Actual Loops": 1,
+              "Actual Total Time": 24.444
+            }
+          ]
+        }
+      }
+    },
+    {
+      "transactions": 1000000,
+      "ingestion_seconds": 169.8641,
+      "replay_seconds": 0.1118,
+      "counts_after_replay": {
+        "dim_date": 1,
+        "batches": 1,
+        "quality": 5,
+        "dim_customers": 1000,
+        "dim_accounts": 1000,
+        "dim_merchants": 100,
+        "fact_transactions": 1000000,
+        "fact_settlements": 1000000,
+        "ingestion_audit": 2
+      },
+      "audit": [
+        "COMMITTED",
+        "SKIPPED"
+      ],
+      "outcomes": [
+        [
+          "MATCHED",
+          995000,
+          0,
+          0
+        ],
+        [
+          "NOT_APPLICABLE",
+          1000,
+          0,
+          0
+        ],
+        [
+          "AMOUNT_MISMATCH",
+          1000,
+          1000,
+          1000
+        ],
+        [
+          "DUPLICATE_POSTING",
+          1000,
+          2474204545,
+          2474204545
+        ],
+        [
+          "MISSING_SETTLEMENT",
+          1000,
+          -2546613443,
+          2546613443
+        ],
+        [
+          "ORPHAN_SETTLEMENT",
+          1000,
+          2509312890,
+          2509312890
+        ],
+        [
+          "UNEXPECTED_SETTLEMENT",
+          1000,
+          2467086774,
+          2467086774
+        ]
+      ],
+      "approved_paise": 2495652137792,
+      "history_checked": false,
+      "verified": true,
+      "queries": {
+        "daily": {
+          "milliseconds": [
+            357.745,
+            326.613,
+            323.929
+          ],
+          "rows": 1
+        },
+        "merchant": {
+          "milliseconds": [
+            532.145,
+            540.406,
+            568.237
+          ],
+          "rows": 100,
+          "server_ms": 638.034,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "WindowAgg",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 637.766
+            },
+            {
+              "Node Type": "Incremental Sort",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 637.632
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Actual Total Time": 637.41
+            },
+            {
+              "Node Type": "Gather Merge",
+              "Plan Rows": 600,
+              "Actual Rows": 300,
+              "Actual Loops": 1,
+              "Actual Total Time": 637.106
+            },
+            {
+              "Node Type": "Sort",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 3,
+              "Actual Total Time": 560.065,
+              "Sort Method": "quicksort",
+              "Sort Space Type": "Memory"
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 300,
+              "Actual Rows": 100,
+              "Actual Loops": 3,
+              "Actual Total Time": 559.557,
+              "Disk Usage": 0
+            },
+            {
+              "Node Type": "Hash Join",
+              "Join Type": "Inner",
+              "Plan Rows": 415764,
+              "Actual Rows": 332667,
+              "Actual Loops": 3,
+              "Actual Total Time": 314.359
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_transactions",
+              "Plan Rows": 415764,
+              "Actual Rows": 332667,
+              "Actual Loops": 3,
+              "Actual Total Time": 135.445,
+              "Rows Removed by Filter": 667
+            },
+            {
+              "Node Type": "Hash",
+              "Plan Rows": 100,
+              "Actual Rows": 100,
+              "Actual Loops": 3,
+              "Actual Total Time": 0.252,
+              "Hash Batches": 1
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "dim_merchants",
+              "Plan Rows": 100,
+              "Actual Rows": 100,
+              "Actual Loops": 3,
+              "Actual Total Time": 0.179
+            }
+          ]
+        },
+        "rolling": {
+          "milliseconds": [
+            411.917,
+            418.894,
+            418.284
+          ],
+          "rows": 1000,
+          "server_ms": 464.786,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "WindowAgg",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "Actual Total Time": 463.954
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "Actual Total Time": 458.552
+            },
+            {
+              "Node Type": "Gather Merge",
+              "Plan Rows": 2000,
+              "Actual Rows": 3000,
+              "Actual Loops": 1,
+              "Actual Total Time": 452.936
+            },
+            {
+              "Node Type": "Sort",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 3,
+              "Actual Total Time": 367.771,
+              "Sort Method": "quicksort",
+              "Sort Space Type": "Memory"
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 1000,
+              "Actual Rows": 1000,
+              "Actual Loops": 3,
+              "Actual Total Time": 362.196,
+              "Disk Usage": 0
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "fact_transactions",
+              "Plan Rows": 415764,
+              "Actual Rows": 332667,
+              "Actual Loops": 3,
+              "Actual Total Time": 138.674,
+              "Rows Removed by Filter": 667
+            }
+          ]
+        },
+        "quality": {
+          "milliseconds": [
+            3.698,
+            1.368,
+            1.059
+          ],
+          "rows": 5
+        },
+        "outcomes": {
+          "milliseconds": [
+            7690.699,
+            7460.473,
+            7418.247
+          ],
+          "rows": 7
+        },
+        "exceptions": {
+          "milliseconds": [
+            6159.079,
+            5898.543,
+            5906.714
+          ],
+          "rows": 5000,
+          "server_ms": 6340.38,
+          "temp_blocks": [
+            0,
+            0
+          ],
+          "nodes": [
+            {
+              "Node Type": "Subquery Scan",
+              "Plan Rows": 990000,
+              "Actual Rows": 5000,
+              "Actual Loops": 1,
+              "Actual Total Time": 6339.378
+            },
+            {
+              "Node Type": "Merge Join",
+              "Join Type": "Full",
+              "Plan Rows": 990000,
+              "Actual Rows": 5000,
+              "Actual Loops": 1,
+              "Actual Total Time": 6337.128,
+              "Rows Removed by Filter": 996000
+            },
+            {
+              "Node Type": "Aggregate",
+              "Plan Rows": 997816,
+              "Actual Rows": 999000,
+              "Actual Loops": 1,
+              "Actual Total Time": 2252.782
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "fact_settlements",
+              "Index Name": "settlement_lookup",
+              "Plan Rows": 1000000,
+              "Actual Rows": 1000000,
+              "Actual Loops": 1,
+              "Actual Total Time": 731.524
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "fact_transactions",
+              "Index Name": "fact_transactions_pkey",
+              "Plan Rows": 1000000,
+              "Actual Rows": 1000000,
+              "Actual Loops": 1,
+              "Actual Total Time": 935.054
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

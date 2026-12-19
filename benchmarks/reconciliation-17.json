@@ -1,0 +1,7 @@
+{
+  "environment": "Windows, disposable local PostgreSQL 17.12, synthetic data, one client",
+  "method": "Five alternating fetch pairs, full row equality after sorting, single temporary table construction. Milliseconds include driver fetch. No durable refresh cost measured.",
+  "postgres": 170012, "transactions": 100000, "exceptions": 500, "build_ms": 128.17,
+  "fetch_ms": {"view": [103.615, 171.63, 106.518, 150.267, 147.098], "snapshot": [2.267, 1.961, 1.114, 1.024, 1.983]},
+  "snapshot_bytes": 73728
+}

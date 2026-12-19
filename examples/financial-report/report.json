@@ -1,0 +1,140 @@
+{
+  "business_date": "2026-12-18",
+  "batch_id": "60c79daab845ced024e1c73066162c1d43e028b326b9dabefee6c1591bde145f",
+  "report_version": "1.0",
+  "rules_sha256": "a98b361def18e7b29e36a45c0e4e8b55328c1292f306219228ce516575a24826",
+  "source": "warehouse/2026-12-18.sqlite",
+  "engine": "pandas",
+  "currency": "INR",
+  "unit": "paise",
+  "controls": "PASSED",
+  "human_review": "PENDING",
+  "notice": "Educational simulation using synthetic data. Not an official RBI CIMS submission or certified regulatory compliance.",
+  "created_utc": "2026-12-18T14:13:34.898247+00:00",
+  "totals": {
+    "transactions": 10000,
+    "transaction_paise": 2309421356,
+    "approvals": 9980,
+    "approved_paise": 2304557073,
+    "high_value_count": 795,
+    "settlements": 10000,
+    "posted_paise": 2307904452,
+    "net_paise": 3347379,
+    "absolute_paise": 8439587,
+    "exceptions": 50,
+    "rejected": 30
+  },
+  "flags": {
+    "settlement_variance": true,
+    "exception_volume": true,
+    "data_quality": false
+  },
+  "behavioral_review": {
+    "scores_sha256": "9981c9c45e15abc7be7cfadf37802d5dfa02ae4829587c44918f61180a6ed8fa",
+    "rules_flagged": 230,
+    "isolation_forest_flagged": 170,
+    "interpretation": "Synthetic review signals only. No fraud or compliance determination."
+  },
+  "quality": {
+    "customers": {
+      "accepted": 1000,
+      "rejected": 0
+    },
+    "merchants": {
+      "accepted": 100,
+      "rejected": 0
+    },
+    "accounts": {
+      "accepted": 1000,
+      "rejected": 0
+    },
+    "transactions": {
+      "accepted": 10000,
+      "rejected": 20
+    },
+    "settlements": {
+      "accepted": 10000,
+      "rejected": 10
+    }
+  },
+  "outcomes": {
+    "AMOUNT_MISMATCH": {
+      "records": 10,
+      "net_paise": 10,
+      "absolute_paise": 10
+    },
+    "DUPLICATE_POSTING": {
+      "records": 10,
+      "net_paise": 1345659,
+      "absolute_paise": 1345659
+    },
+    "MATCHED": {
+      "records": 9950,
+      "net_paise": 0,
+      "absolute_paise": 0
+    },
+    "MISSING_SETTLEMENT": {
+      "records": 10,
+      "net_paise": -2546104,
+      "absolute_paise": 2546104
+    },
+    "NOT_APPLICABLE": {
+      "records": 10,
+      "net_paise": 0,
+      "absolute_paise": 0
+    },
+    "ORPHAN_SETTLEMENT": {
+      "records": 10,
+      "net_paise": 2235160,
+      "absolute_paise": 2235160
+    },
+    "UNEXPECTED_SETTLEMENT": {
+      "records": 10,
+      "net_paise": 2312654,
+      "absolute_paise": 2312654
+    }
+  },
+  "rules": {
+    "report_version": "1.0",
+    "transaction_summary": {
+      "high_value_paise": 500000
+    },
+    "settlement_reconciliation": {
+      "absolute_variance_alert_paise": 100000
+    },
+    "data_quality": {
+      "max_rejection_rate": 0.01
+    },
+    "exception_reporting": {
+      "alert_count": 25
+    },
+    "audit_controls": {
+      "minimum_accepted_transactions": 1,
+      "require_source_hash": true,
+      "require_human_review": true
+    }
+  },
+  "explanation": {
+    "provider": "Offline",
+    "fallback": false,
+    "human_review": "PENDING",
+    "statements": [
+      {
+        "text": "The warehouse contains 10000 transactions.",
+        "evidence": "totals.transactions"
+      },
+      {
+        "text": "50 reconciliation exceptions need review.",
+        "evidence": "totals.exceptions"
+      },
+      {
+        "text": "Absolute settlement differences total 8439587 paise, before netting.",
+        "evidence": "totals.absolute_paise"
+      },
+      {
+        "text": "30 input rows were quarantined and excluded from accepted totals.",
+        "evidence": "totals.rejected"
+      }
+    ]
+  }
+}

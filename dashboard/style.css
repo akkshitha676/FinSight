@@ -1,0 +1,47 @@
+[data-testid="stMainBlockContainer"]{padding:2.65rem 3.2vw 3rem;max-width:1580px}
+[data-testid="stHeader"]{background:transparent;height:2rem}
+[data-testid="stSidebar"]{min-width:246px;max-width:246px;background:linear-gradient(175deg,#102c49,#0a1c33 90%)}
+[data-testid="stSidebarUserContent"]{padding:1.4rem 1rem 1rem}
+[data-testid="stSidebarHeader"]{height:1.4rem;padding:.5rem}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.36rem}
+[data-testid="stSidebar"] button[kind]{justify-content:flex-start;padding:10px 14px;min-height:43px;border:0;background:transparent;color:#c3d1e1;gap:12px}
+[data-testid="stSidebar"] button[kind] p{font-size:14px;font-weight:500}
+[data-testid="stSidebar"] button[kind]:hover{background:#23415e;color:white}
+[data-testid="stSidebar"] button[kind="primary"]{background:#16475a;color:#82efda;box-shadow:inset 3px 0 #34cfb5}
+[data-testid="stSidebar"] button[kind="primary"] p{font-weight:650}
+.brand{font-weight:720;letter-spacing:-1px;font-size:25px;display:flex;gap:11px;align-items:center;color:#fff;padding:0 10px 15px}
+.brand svg{width:34px;height:34px}
+.navgroup,.eyebrow{font-size:10px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;color:#849fb9;margin:21px 13px 7px}
+.eyebrow{color:#087f79;margin:0 0 5px}
+.sidefoot{padding:15px 12px 7px;margin-top:23px;border-top:1px solid #284561;color:#c6d7e8;font-size:13px;line-height:1.8}
+.dot{background:#2dd4bf;display:inline-block;width:7px;height:7px;border-radius:10px;margin-right:7px}
+.heading{font-weight:720;font-size:30px;line-height:1.28;letter-spacing:-1.1px;color:#102942}
+.sub{font-size:13px;line-height:1.55;color:#60748b;margin-top:3px}
+.tile,[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"][class*="st-key-box"]{background:white;border-radius:14px;border:1px solid #dce6f0;box-shadow:0 2px 4px #142d4804}
+.tile{padding:17px 19px;min-height:129px}
+.tile .label{color:#506680;font-size:13px;font-weight:580;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tile .glyph{background:#e2f6f1;color:#0a887d;width:30px;height:30px;display:grid;place-items:center;border-radius:9px}
+.tile .glyph.blue{background:#e8effe;color:#416fac}
+.tile .glyph.gold{background:#fff1da;color:#b87919}
+.tile .value{font-weight:720;font-size:clamp(20px,1.9vw,32px);letter-spacing:-.8px;line-height:1.35;color:#102942;margin:6px 0}
+.tile .note{font-size:12px;color:#627790}
+div[class*="st-key-box"]{background:#fff;border-radius:14px}
+.title{font-size:17px;color:#142d48;font-weight:670;letter-spacing:-.25px}
+[data-testid="stMain"] [data-testid="stSelectbox"] > div,[data-testid="stTextInput"] input {font-size:14px}
+[data-testid="stMain"] label p{font-size:12px;font-weight:650;color:#4d6480}
+[data-testid="stMain"] [data-testid="stVerticalBlock"]{gap:1.1rem}
+[data-testid="stMain"] div[class*="st-key-box"] [data-testid="stVerticalBlock"]{gap:.7rem}
+.fintable{overflow:auto}
+.fintable table{border-collapse:collapse;width:100%;text-align:left;color:#253f58;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fintable th,.fintable td{border:0;border-bottom:1px solid #e6edf4;padding:11px 12px;text-align:right}
+.fintable td:first-child,.fintable th:first-child{text-align:left}
+.fintable th{background:#f4f7fa;font-size:11px;letter-spacing:.45px;text-transform:uppercase;color:#627791;font-weight:650}
+.fintable tbody tr:hover{background:#f7fafc}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;background:#e0f6f1;color:#087168;font-size:11px;font-weight:700}
+.warn{background:#fff1da;color:#9b6517}
+@media(max-width:850px){[data-testid="stMainBlockContainer"]{padding:3rem 1rem}.heading{font-size:25px}.tile{min-height:105px}}
+
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"],[data-testid="stSidebar"] [data-testid="stSidebarContent"] > div:not([data-testid="stSidebarHeader"]){padding-inline:12px}
+[data-testid="stSidebar"] button[kind] p{white-space:nowrap}
+.tile .glyph{font-size:20px;font-weight:700}
+
