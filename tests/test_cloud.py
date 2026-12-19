@@ -26,9 +26,13 @@ BATCH = "a"*64
 @unittest.skipUnless(os.name == "nt", "Windows ACL inheritance")
 class WindowsPublicationTests(unittest.TestCase):
     def powershell(self, path, script):
+        # A Python child of pwsh can pass PowerShell 7 module paths to Windows
+        # PowerShell. Use the inbox .NET Framework host and no module autoloading.
+        host = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
         result = subprocess.run(
-            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+            [str(host), "-NoProfile", "-NonInteractive", "-Command",
              "$ErrorActionPreference = 'Stop'\n"
+             "$PSModuleAutoLoadingPreference = 'None'\n"
              "$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User\n" + script],
             env=dict(os.environ, FIN_TEST_PATH=str(path)), capture_output=True,
             text=True, errors="replace", timeout=30, check=False,
@@ -49,7 +53,7 @@ class WindowsPublicationTests(unittest.TestCase):
                 $rule = [Security.AccessControl.FileSystemAccessRule]::new(
                     $sid, 'FullControl', 'ContainerInherit, ObjectInherit', 'None', 'Allow')
                 $acl.AddAccessRule($rule)
-                Set-Acl -LiteralPath $env:FIN_TEST_PATH -AclObject $acl
+                [IO.Directory]::SetAccessControl($env:FIN_TEST_PATH, $acl)
             """)
             generate_snapshot(root / "raw" / str(DAY), str(DAY), 1000)
             folder = prepare(root, str(DAY), chunk_size=600)
@@ -58,11 +62,16 @@ class WindowsPublicationTests(unittest.TestCase):
                 for path in (work, folder, folder / "manifest.json", files["fact_transactions"][0]):
                     with self.subTest(path=path.relative_to(root)):
                         state = self.powershell(path, """
-                            $acl = Get-Acl -LiteralPath $env:FIN_TEST_PATH
+                            $path = $env:FIN_TEST_PATH
+                            $acl = if ([IO.Directory]::Exists($path)) {
+                                [IO.Directory]::GetAccessControl($path, 'Access')
+                            } else {
+                                [IO.File]::GetAccessControl($path, 'Access')
+                            }
                             $rules = $acl.GetAccessRules($false, $true, [Security.Principal.SecurityIdentifier])
-                            $expected = @($rules | Where-Object {
-                                $_.IdentityReference -eq $sid -and $_.AccessControlType -eq 'Allow' -and
-                                $_.FileSystemRights -eq 'FullControl'
+                            $expected = @(foreach ($rule in $rules) {
+                                if ($rule.IdentityReference -eq $sid -and $rule.AccessControlType -eq 'Allow' -and
+                                    $rule.FileSystemRights -eq 'FullControl') { $rule }
                             })
                             "protected=$($acl.AreAccessRulesProtected) inheritedUserRules=$($expected.Count)"
                         """)
